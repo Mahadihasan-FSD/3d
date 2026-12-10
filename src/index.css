@@ -1,0 +1,190 @@
+@import "tailwindcss";
+
+:root {
+  --bg: #080605;
+  --surface: #110d0a;
+  --surface-elevated: #17120e;
+  --ink: #f5ece0;
+  --mute: #b0a190;
+  --amber: #f0b265;
+  --amber2: #ff8a3c;
+  --line: rgba(245, 236, 224, 0.14);
+  --line-strong: rgba(240, 178, 101, 0.35);
+  --serif: "Cormorant Garamond", Georgia, "Times New Roman", serif;
+  --sans: "Figtree", system-ui, -apple-system, "Segoe UI", sans-serif;
+  --ease-luxury: cubic-bezier(0.16, 1, 0.3, 1);
+}
+
+html {
+  background-color: var(--bg);
+  color: var(--ink);
+  font-family: var(--sans);
+  scroll-padding-top: calc(env(safe-area-inset-top, 0px) + 72px);
+  overflow-x: clip;
+  -webkit-font-smoothing: antialiased;
+  -moz-osx-font-smoothing: grayscale;
+}
+
+body {
+  margin: 0;
+  background-color: var(--bg);
+  color: var(--ink);
+  font-family: var(--sans);
+  overflow-x: clip;
+  text-rendering: optimizeLegibility;
+}
+
+::selection {
+  background: rgba(240, 178, 101, 0.25);
+  color: var(--ink);
+}
+
+.font-serif-display {
+  font-family: var(--serif);
+}
+
+.font-sans-body {
+  font-family: var(--sans);
+}
+
+.tabular-nums {
+  font-variant-numeric: tabular-nums;
+}
+
+/* Cinematic vignette, subtle amber grade, and organic film grain */
+.mn-shade {
+  background:
+    radial-gradient(118% 92% at 54% 46%, transparent 56%, rgba(6, 5, 4, 0.72) 100%),
+    linear-gradient(0deg, rgba(6, 5, 4, 0.68) 0%, transparent 34%),
+    linear-gradient(180deg, rgba(6, 5, 4, 0.44) 0%, transparent 20%);
+  mix-blend-mode: multiply;
+}
+
+.mn-glow {
+  background: radial-gradient(62% 48% at 52% 54%, rgba(240, 152, 72, 0.11), transparent 72%);
+  mix-blend-mode: screen;
+}
+
+.mn-grain {
+  opacity: 0.055;
+  background-image: url("data:image/svg+xml;utf8,<svg xmlns='http://www.w3.org/2000/svg' width='160' height='160'><filter id='n'><feTurbulence type='fractalNoise' baseFrequency='0.88' numOctaves='2' stitchTiles='stitch'/></filter><rect width='100%25' height='100%25' filter='url(%23n)' opacity='0.9'/></svg>");
+  mix-blend-mode: overlay;
+}
+
+/* Scroll hint pulse line */
+@keyframes mn-scroll-line {
+  0% {
+    transform: scaleY(0);
+    opacity: 0;
+  }
+  20% {
+    opacity: 1;
+  }
+  65% {
+    transform: scaleY(1);
+    opacity: 1;
+  }
+  100% {
+    transform: scaleY(1);
+    opacity: 0;
+  }
+}
+
+.mn-hint-line {
+  animation: mn-scroll-line 2.4s var(--ease-luxury) infinite;
+  transform-origin: top;
+}
+
+/* Smooth chapter text reveal */
+.mn-chap {
+  opacity: 0;
+  transform: translateY(22px);
+  transition:
+    opacity 0.72s var(--ease-luxury),
+    transform 0.72s var(--ease-luxury);
+  will-change: opacity, transform;
+}
+
+.mn-chap.is-active {
+  opacity: 1;
+  transform: translateY(0);
+}
+
+.mn-chap .mn-chap-eyebrow {
+  opacity: 0;
+  transform: translateY(10px);
+  transition:
+    opacity 0.55s var(--ease-luxury) 0.05s,
+    transform 0.55s var(--ease-luxury) 0.05s;
+}
+
+.mn-chap .mn-chap-title {
+  opacity: 0;
+  transform: translateY(18px);
+  transition:
+    opacity 0.68s var(--ease-luxury) 0.1s,
+    transform 0.68s var(--ease-luxury) 0.1s;
+}
+
+.mn-chap .mn-chap-desc {
+  opacity: 0;
+  transform: translateY(14px);
+  transition:
+    opacity 0.65s var(--ease-luxury) 0.18s,
+    transform 0.65s var(--ease-luxury) 0.18s;
+}
+
+.mn-chap .mn-chap-meta {
+  opacity: 0;
+  transform: translateY(10px);
+  transition:
+    opacity 0.6s var(--ease-luxury) 0.25s,
+    transform 0.6s var(--ease-luxury) 0.25s;
+}
+
+.mn-chap.is-active .mn-chap-eyebrow,
+.mn-chap.is-active .mn-chap-title,
+.mn-chap.is-active .mn-chap-desc,
+.mn-chap.is-active .mn-chap-meta {
+  opacity: 1;
+  transform: translateY(0);
+}
+
+/* Nav link underline micro-interaction */
+.mn-nav-link {
+  position: relative;
+}
+
+.mn-nav-link::after {
+  content: "";
+  position: absolute;
+  left: 0;
+  right: 0;
+  bottom: -4px;
+  height: 1px;
+  background: var(--amber);
+  transform: scaleX(0);
+  transform-origin: left;
+  transition: transform 0.28s var(--ease-luxury);
+}
+
+.mn-nav-link:hover::after,
+.mn-nav-link:focus-visible::after,
+.mn-nav-link.is-current::after {
+  transform: scaleX(1);
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .mn-hint-line {
+    animation: none;
+    opacity: 0.7;
+  }
+  .mn-chap,
+  .mn-chap .mn-chap-eyebrow,
+  .mn-chap .mn-chap-title,
+  .mn-chap .mn-chap-desc,
+  .mn-chap .mn-chap-meta,
+  .mn-nav-link::after {
+    transition: none;
+  }
+}

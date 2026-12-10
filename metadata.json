@@ -1,0 +1,6 @@
+{
+  "name": "Maison Noir",
+  "description": "Bean to perfect cup — a cinematic scroll-driven espresso ritual and luxury coffee showcase by Maison Noir.",
+  "requestFramePermissions": [],
+  "majorCapabilities": ["MAJOR_CAPABILITY_SERVER_SIDE_GEMINI_API"]
+}
