@@ -3,24 +3,26 @@ import { CHAPTERS } from '../data/maisonNoir';
 
 interface RitualStageProps {
   trackRef: RefObject<HTMLElement | null>;
-  canvasRef: RefObject<HTMLCanvasElement | null>;
+  videoRef: RefObject<HTMLVideoElement | null>;
+  videoLayerRef: RefObject<HTMLDivElement | null>;
   progressBarRef: RefObject<HTMLDivElement | null>;
   hintRef: RefObject<HTMLDivElement | null>;
   activeChapter: number;
   sceneReady: boolean;
-  webglFailed: boolean;
+  videoFailed: boolean;
   onSelectChapter: (scrollStop: number) => void;
   onStartScroll: () => void;
 }
 
 export function RitualStage({
   trackRef,
-  canvasRef,
+  videoRef,
+  videoLayerRef,
   progressBarRef,
   hintRef,
   activeChapter,
   sceneReady,
-  webglFailed,
+  videoFailed,
   onSelectChapter,
   onStartScroll,
 }: RitualStageProps) {
@@ -31,21 +33,30 @@ export function RitualStage({
       ref={trackRef}
       id="ritual"
       aria-label="Bean to perfect cup interactive brewing story"
-      className="relative h-[700svh] md:h-[860svh]"
+      className="relative h-[620svh] md:h-[760svh]"
     >
       <div className="sticky top-0 h-[100svh] w-full overflow-hidden bg-[#111011]">
-        {/* Isolated WebGL canvas mount */}
-        <canvas
-          ref={canvasRef}
-          aria-label="3D coffee making animation controlled by scrolling"
-          role="img"
-          className={`absolute inset-0 block h-full w-full transition-opacity duration-700 ${
-            webglFailed ? 'opacity-0 pointer-events-none' : 'opacity-100'
+        {/* Scroll-Scrubbed Cinematic Video Stage */}
+        <div
+          ref={videoLayerRef}
+          className={`absolute inset-0 will-change-transform transition-opacity duration-700 ${
+            videoFailed ? 'opacity-0 pointer-events-none' : 'opacity-100'
           }`}
-        />
+        >
+          <video
+            ref={videoRef}
+            muted
+            playsInline
+            preload="auto"
+            disablePictureInPicture
+            poster="/assets/aistudio/ritual_poster.jpg"
+            aria-label="Cinematic coffee brewing sequence controlled by scrolling"
+            className="block h-full w-full object-cover object-center"
+          />
+        </div>
 
-        {/* Graceful Photographic Fallback when WebGL is unavailable or context lost */}
-        {webglFailed && (
+        {/* Graceful Photographic Fallback if video fails to load */}
+        {videoFailed && (
           <div className="absolute inset-0">
             {CHAPTERS.map((chap, idx) => (
               <img
@@ -61,12 +72,22 @@ export function RitualStage({
           </div>
         )}
 
+        {/* Editorial left and bottom scrims for crisp serif legibility */}
+        <div
+          aria-hidden="true"
+          className="pointer-events-none absolute inset-0 bg-gradient-to-r from-[#080605]/74 via-[#080605]/22 to-transparent"
+        />
+        <div
+          aria-hidden="true"
+          className="pointer-events-none absolute inset-0 bg-gradient-to-t from-[#080605]/75 via-transparent to-transparent"
+        />
+
         {/* Cinematic vignette, warm amber glow, and organic film grain */}
         <div className="mn-shade pointer-events-none absolute inset-0" />
         <div className="mn-glow pointer-events-none absolute inset-0" />
         <div className="mn-grain pointer-events-none absolute inset-0" />
 
-        {/* Entrance curtain veil (fades out once WebGL first frame renders) */}
+        {/* Entrance curtain veil (fades out once video first frame is ready) */}
         <div
           aria-hidden="true"
           className={`pointer-events-none absolute inset-0 z-20 flex flex-col items-center justify-center bg-[#080605] transition-opacity duration-700 ${

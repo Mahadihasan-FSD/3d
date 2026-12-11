@@ -1,19 +1,23 @@
 import { useEffect, useState } from 'react';
-import { Menu, X } from 'lucide-react';
+import { Menu, ShoppingBag, X } from 'lucide-react';
 import { CHAPTERS } from '../data/maisonNoir';
 
 interface NavbarProps {
   pastHero: boolean;
+  bagCount: number;
   onJumpToChapter: (scrollStop: number) => void;
   onJumpToSection: (sectionId: string) => void;
   onReplayRitual: () => void;
+  onOpenBag: () => void;
 }
 
 export function Navbar({
   pastHero,
+  bagCount,
   onJumpToChapter,
   onJumpToSection,
   onReplayRitual,
+  onOpenBag,
 }: NavbarProps) {
   const [mobileOpen, setMobileOpen] = useState(false);
 
@@ -69,37 +73,39 @@ export function Navbar({
             </button>
             <button
               type="button"
-              onClick={() => handleNavClick('elements')}
+              onClick={() => handleNavClick('menu')}
               className="mn-nav-link hover:text-[#f5ece0] transition-colors duration-200 whitespace-nowrap shrink-0 cursor-pointer focus-visible:outline-2 focus-visible:outline-[#f0b265] focus-visible:outline-offset-4"
             >
-              Elements
+              Menu
             </button>
             <button
               type="button"
-              onClick={() => handleNavClick('calibration')}
+              onClick={() => handleNavClick('roastery')}
               className="mn-nav-link hover:text-[#f5ece0] transition-colors duration-200 whitespace-nowrap shrink-0 cursor-pointer focus-visible:outline-2 focus-visible:outline-[#f0b265] focus-visible:outline-offset-4"
             >
-              Calibration
+              Roastery
             </button>
             <button
               type="button"
-              onClick={() => handleNavClick('tasting')}
+              onClick={() => handleNavClick('visit')}
               className="mn-nav-link hover:text-[#f5ece0] transition-colors duration-200 whitespace-nowrap shrink-0 cursor-pointer focus-visible:outline-2 focus-visible:outline-[#f0b265] focus-visible:outline-offset-4"
             >
-              House Notes
+              Visit Us
             </button>
           </nav>
 
-          {/* Zone 3: Single primary action + mobile menu trigger */}
+          {/* Zone 3: Single primary Order Bag action + mobile menu trigger */}
           <div className="flex items-center gap-3 shrink-0">
             <button
               type="button"
-              onClick={() =>
-                pastHero ? onReplayRitual() : handleNavClick('elements')
-              }
-              className="hidden sm:inline-flex items-center justify-center px-4 py-2 text-[12px] font-medium tracking-[0.16em] uppercase text-[#f5ece0] border border-[rgba(240,178,101,0.42)] bg-[#110d0a]/75 hover:border-[#f0b265] hover:bg-[#1a130d] transition-colors duration-200 whitespace-nowrap shrink-0 cursor-pointer focus-visible:outline-2 focus-visible:outline-[#f0b265] focus-visible:outline-offset-2"
+              onClick={onOpenBag}
+              aria-label={`Open order bag (${bagCount} items)`}
+              className="inline-flex items-center justify-center gap-2 px-4 py-2 text-[12px] font-medium tracking-[0.16em] uppercase text-[#f5ece0] border border-[rgba(240,178,101,0.42)] bg-[#110d0a]/80 hover:border-[#f0b265] hover:bg-[#1a130d] transition-colors duration-200 whitespace-nowrap shrink-0 cursor-pointer focus-visible:outline-2 focus-visible:outline-[#f0b265] focus-visible:outline-offset-2"
             >
-              {pastHero ? 'Replay Ritual' : 'Six Elements'}
+              <ShoppingBag className="h-3.5 w-3.5 text-[#f0b265]" />
+              <span className="tabular-nums">
+                Bag{bagCount > 0 ? ` (${bagCount})` : ''}
+              </span>
             </button>
 
             <button
@@ -140,55 +146,70 @@ export function Navbar({
             </button>
           </div>
 
-          <div className="flex flex-col gap-6 py-8">
+          <div className="flex flex-col gap-6 py-8 overflow-y-auto">
             <div className="text-[11px] tracking-[0.26em] uppercase text-[#f0b265]">
-              The Five Chapters
+              Coffee House
             </div>
             <div className="flex flex-col gap-3">
-              {CHAPTERS.map((chap) => (
-                <button
-                  key={chap.id}
-                  type="button"
-                  onClick={() => handleChapterClick(chap.scrollStop)}
-                  className="flex items-baseline justify-between py-2 text-left border-b border-[rgba(245,236,224,0.1)] cursor-pointer group"
-                >
-                  <span className="font-serif-display text-3xl text-[#f5ece0] group-hover:text-[#f0b265] transition-colors">
-                    {chap.navLabel}
-                  </span>
-                  <span className="tabular-nums text-xs tracking-[0.2em] text-[#b0a190]">
-                    {chap.number}
-                  </span>
-                </button>
-              ))}
+              <button
+                type="button"
+                onClick={() => handleNavClick('menu')}
+                className="flex items-baseline justify-between py-2 text-left border-b border-[rgba(245,236,224,0.1)] cursor-pointer group"
+              >
+                <span className="font-serif-display text-3xl text-[#f5ece0] group-hover:text-[#f0b265] transition-colors">
+                  Espresso Menu
+                </span>
+                <span className="tabular-nums text-xs tracking-[0.2em] text-[#b0a190]">
+                  01
+                </span>
+              </button>
+              <button
+                type="button"
+                onClick={() => handleNavClick('roastery')}
+                className="flex items-baseline justify-between py-2 text-left border-b border-[rgba(245,236,224,0.1)] cursor-pointer group"
+              >
+                <span className="font-serif-display text-3xl text-[#f5ece0] group-hover:text-[#f0b265] transition-colors">
+                  House Roasts
+                </span>
+                <span className="tabular-nums text-xs tracking-[0.2em] text-[#b0a190]">
+                  02
+                </span>
+              </button>
+              <button
+                type="button"
+                onClick={() => handleNavClick('visit')}
+                className="flex items-baseline justify-between py-2 text-left border-b border-[rgba(245,236,224,0.1)] cursor-pointer group"
+              >
+                <span className="font-serif-display text-3xl text-[#f5ece0] group-hover:text-[#f0b265] transition-colors">
+                  Visit &amp; Reserve
+                </span>
+                <span className="tabular-nums text-xs tracking-[0.2em] text-[#b0a190]">
+                  03
+                </span>
+              </button>
             </div>
 
-            <div className="pt-4 flex flex-col gap-3">
-              <button
-                type="button"
-                onClick={() => handleNavClick('elements')}
-                className="py-2 text-left text-sm tracking-[0.18em] uppercase text-[#b0a190] hover:text-[#f5ece0] cursor-pointer"
-              >
-                The Six Elements
-              </button>
-              <button
-                type="button"
-                onClick={() => handleNavClick('calibration')}
-                className="py-2 text-left text-sm tracking-[0.18em] uppercase text-[#b0a190] hover:text-[#f5ece0] cursor-pointer"
-              >
-                Brew Calibration
-              </button>
-              <button
-                type="button"
-                onClick={() => handleNavClick('tasting')}
-                className="py-2 text-left text-sm tracking-[0.18em] uppercase text-[#b0a190] hover:text-[#f5ece0] cursor-pointer"
-              >
-                House Notes
-              </button>
+            <div className="pt-2">
+              <div className="mb-3 text-[11px] tracking-[0.26em] uppercase text-[#f0b265]">
+                The Brewing Ritual
+              </div>
+              <div className="flex flex-wrap gap-3">
+                {CHAPTERS.map((chap) => (
+                  <button
+                    key={chap.id}
+                    type="button"
+                    onClick={() => handleChapterClick(chap.scrollStop)}
+                    className="py-1.5 text-sm tracking-[0.14em] uppercase text-[#b0a190] hover:text-[#f5ece0] cursor-pointer"
+                  >
+                    {chap.number} · {chap.navLabel}
+                  </button>
+                ))}
+              </div>
             </div>
           </div>
 
           <div className="border-t border-[rgba(245,236,224,0.12)] pt-4 text-xs tracking-[0.14em] uppercase text-[#b0a190]">
-            Dark-Roasted Arabica · Espresso Craft
+            428 Mercer St, SoHo · Open Daily
           </div>
         </div>
       </div>
